@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>API Series recommendations</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #121212;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    select, button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px;
+    }
+
+    button {
+      background: #ff4b5c;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff1e3c;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    .card {
+      background: #222;
+      width: 180px;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎬 Series por categoría</h1>
+
+  <select id="categoria">
+    <option value="drama">Drama</option>
+    <option value="comedy">Comedia</option>
+    <option value="action">Acción</option>
+    <option value="horror">Terror</option>
+  </select>
+
+  <button onclick="buscar()">Buscar</button>
+
+  <div class="grid" id="resultados"></div>
+
+  <script>
+    async function buscar() {
+      const cat = document.getElementById("categoria").value;
+
+      const url = `https://api.tvmaze.com/search/shows?q=${cat}`;
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+      const contenedor = document.getElementById("resultados");
+      contenedor.innerHTML = "";
+
+      data.forEach(item => {
+        const show = item.show;
+
+        const div = document.createElement("div");
+        div.classList.add("card");
+
+        div.innerHTML = `
+          <img src="${show.image ? show.image.medium : 'https://via.placeholder.com/180x250?text=Sin+imagen'}">
+          <h4>${show.name}</h4>
+        `;
+
+        contenedor.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
